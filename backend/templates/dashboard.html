@@ -1,0 +1,262 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Dashboard - DropoutAI
+{% endblock %}
+
+{% block content %}
+  <section class="dashboard-page">
+    <div class="dashboard-container">
+      <!-- Header -->
+
+      <div class="dashboard-header">
+        <h1>Student Risk Dashboard</h1>
+
+        <p>Monitor student dropout risk predictions and machine learning model performance.</p>
+      </div>
+
+      <!-- Prediction Statistics -->
+
+      <div class="dashboard-stats">
+        <!-- Total -->
+
+        <div class="dashboard-card">
+          <div class="dashboard-card-icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+
+          <div>
+            <h3>Total Predictions</h3>
+            <h2>{{ total_predictions }}</h2>
+          </div>
+        </div>
+
+        <!-- High -->
+
+        <div class="dashboard-card">
+          <div class="dashboard-card-icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+
+          <div>
+            <h3>High Risk</h3>
+            <h2>{{ high_risk }}</h2>
+          </div>
+        </div>
+
+        <!-- Medium -->
+
+        <div class="dashboard-card">
+          <div class="dashboard-card-icon">
+            <i class="fa-solid fa-circle-exclamation"></i>
+          </div>
+
+          <div>
+            <h3>Medium Risk</h3>
+            <h2>{{ medium_risk }}</h2>
+          </div>
+        </div>
+
+        <!-- Low -->
+
+        <div class="dashboard-card">
+          <div class="dashboard-card-icon">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+
+          <div>
+            <h3>Low Risk</h3>
+            <h2>{{ low_risk }}</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model Performance -->
+
+      <div class="model-performance">
+        <h2>AI Model Performance</h2>
+
+        <div class="performance-grid">
+          <div class="performance-card">
+            <span>Model</span>
+
+            <strong>{{ model_name }}</strong>
+          </div>
+
+          <div class="performance-card">
+            <span>CV Accuracy</span>
+
+            <strong>{{ cv_accuracy|floatformat:2 }}%</strong>
+          </div>
+
+          <div class="performance-card">
+            <span>CV F1 Score</span>
+
+            <strong>{{ cv_f1|floatformat:2 }}%</strong>
+          </div>
+
+          <div class="performance-card">
+            <span>Average Prediction Confidence</span>
+
+            <strong>{{ average_confidence|floatformat:2 }}%</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk Distribution -->
+
+      <div class="risk-distribution">
+        <h2>Risk Distribution</h2>
+
+        <div class="distribution-row">
+          <div class="distribution-item">
+            <span>High Risk</span>
+
+            <strong>{{ high_risk }}</strong>
+          </div>
+
+          <div class="distribution-item">
+            <span>Medium Risk</span>
+
+            <strong>{{ medium_risk }}</strong>
+          </div>
+
+          <div class="distribution-item">
+            <span>Low Risk</span>
+
+            <strong>{{ low_risk }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <!--  ==========================================
+      Risk Distribution Chart
+      ==========================================  -->
+
+      <div class="risk-chart-card">
+        <div class="chart-header">
+          <div>
+            <h2>Risk Distribution</h2>
+
+            <p>Overview of predicted student dropout risk levels.</p>
+          </div>
+        </div>
+
+        <div class="risk-chart">
+          <div class="chart-item">
+            <div class="chart-label">
+              <span>High Risk</span>
+              <strong>{{ high_risk }}</strong>
+            </div>
+
+            <div class="chart-bar">
+              <div class="chart-fill high-fill" data-value="{{ high_risk }}"></div>
+            </div>
+          </div>
+
+          <div class="chart-item">
+            <div class="chart-label">
+              <span>Medium Risk</span>
+              <strong>{{ medium_risk }}</strong>
+            </div>
+
+            <div class="chart-bar">
+              <div class="chart-fill medium-fill" data-value="{{ medium_risk }}"></div>
+            </div>
+          </div>
+
+          <div class="chart-item">
+            <div class="chart-label">
+              <span>Low Risk</span>
+              <strong>{{ low_risk }}</strong>
+            </div>
+
+            <div class="chart-bar">
+              <div class="chart-fill low-fill" data-value="{{ low_risk }}"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--  ==========================================
+      Recent Predictions
+      ==========================================  -->
+
+      <div class="recent-predictions">
+        <div class="recent-header">
+          <div>
+            <h2>Recent Predictions</h2>
+
+            <p>Latest student dropout risk predictions.</p>
+          </div>
+        </div>
+
+        {% if recent_predictions %}
+          <div class="table-wrapper">
+            <table class="prediction-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+
+                  <th>Student</th>
+
+                  <th>Risk Level</th>
+
+                  <th>Confidence</th>
+
+                  <th>Date</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {% for record in recent_predictions %}
+                  <tr>
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>
+                      {% if record.student_name %}
+                        {{ record.student_name }}
+                      {% else %}
+                        Student
+                      {% endif %}
+                    </td>
+
+                    <td>
+                      <span class="table-risk
+                                {% if record.predicted_risk == 'High' %}
+                          
+                                    table-risk-high
+
+                        {% elif record.predicted_risk == 'Medium' %}
+                          
+                                    table-risk-medium
+
+                        {% else %}
+                          
+                                    table-risk-low
+
+                        {% endif %}
+                            ">
+                        {{ record.predicted_risk }}
+                      </span>
+                    </td>
+
+                    <td>{{ record.confidence|floatformat:2 }}%</td>
+
+                    <td>{{ record.created_at|date:'d M Y, h:i A' }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="empty-predictions">
+            <i class="fa-solid fa-chart-simple"></i>
+
+            <p>No predictions have been recorded yet.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

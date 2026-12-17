@@ -1,0 +1,289 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  Home
+{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="container hero-container">
+      <div class="hero-left">
+        <h1>Predict Student Dropout Risk Using Artificial Intelligence</h1>
+
+        <p>Identify at-risk students early using Machine Learning and provide personalized recommendations before they drop out.</p>
+
+        <div class="hero-buttons">
+          <a href="{% url 'predict' %}" class="btn-primary">Predict Now</a>
+
+          <a href="#" class="btn-outline">Learn More</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img src="{% static 'images/hero.png' %}" alt="Hero" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================== -->
+  <!-- Statistics Section -->
+  <!-- ===================================== -->
+
+  <section class="statistics reveal">
+    <div class="container">
+      <div class="stat-card">
+        <i class="fa-solid fa-user-graduate"></i>
+
+        <h2 class="counter" data-target="1000">0</h2>
+
+        <p>Students Analysed</p>
+      </div>
+
+      <div class="stat-card">
+        <i class="fa-solid fa-chart-line"></i>
+
+        <h2 class="counter-percent" data-target="90.40">0</h2>
+
+        <p>Prediction Accuracy</p>
+      </div>
+
+      <div class="stat-card">
+        <i class="fa-solid fa-clock"></i>
+
+        <h2>&lt; 1 Sec</h2>
+
+        <p>Prediction Time</p>
+      </div>
+
+      <div class="stat-card">
+        <i class="fa-solid fa-layer-group"></i>
+
+        <h2 class="counter" data-target="20">0</h2>
+
+        <p>Student Features</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================== -->
+  <!-- Features Section -->
+  <!-- ===================================== -->
+
+  <section class="features reveal">
+    <div class="container">
+      <div class="section-title">
+        <h2>Why Choose Our AI System?</h2>
+
+        <p>Our intelligent dropout prediction system helps universities identify at-risk students early and provide timely intervention.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <i class="fa-solid fa-brain"></i>
+
+          <h3>AI Prediction</h3>
+
+          <p>Predict student dropout risk using a trained Machine Learning model.</p>
+        </div>
+
+        <div class="feature-card">
+          <i class="fa-solid fa-chart-line"></i>
+
+          <h3>Risk Analysis</h3>
+
+          <p>Analyze each student's academic and behavioral performance.</p>
+        </div>
+
+        <div class="feature-card">
+          <i class="fa-solid fa-lightbulb"></i>
+
+          <h3>Recommendation</h3>
+
+          <p>Generate personalized recommendations to reduce dropout risk.</p>
+        </div>
+
+        <div class="feature-card">
+          <i class="fa-solid fa-chart-pie"></i>
+
+          <h3>Dashboard</h3>
+
+          <p>View statistics, reports and prediction history in one place.</p>
+        </div>
+
+        <div class="feature-card">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+
+          <h3>Prediction History</h3>
+
+          <p>Store previous predictions for future comparison and analysis.</p>
+        </div>
+
+        <div class="feature-card">
+          <i class="fa-solid fa-shield-halved"></i>
+
+          <h3>Secure Data</h3>
+
+          <p>Student information is securely stored and protected.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================== -->
+  <!-- How It Works Section -->
+  <!-- ===================================== -->
+  <section class="how-it-works reveal">
+    <div class="container">
+      <div class="section-title">
+        <h2>How Our AI System Works</h2>
+
+        <p>The system follows four intelligent steps to predict student dropout risk and provide personalized recommendations.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-number">1</div>
+
+          <i class="fa-solid fa-file-lines"></i>
+
+          <h3>Student Data</h3>
+
+          <p>Enter academic, financial and behavioral information of a student.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+
+          <i class="fa-solid fa-microchip"></i>
+
+          <h3>AI Prediction</h3>
+
+          <p>Our trained Random Forest model analyzes all student features.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+
+          <i class="fa-solid fa-chart-column"></i>
+
+          <h3>Risk Analysis</h3>
+
+          <p>The system identifies whether the student is at Low, Medium or High risk.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">4</div>
+
+          <i class="fa-solid fa-lightbulb"></i>
+
+          <h3>Recommendations</h3>
+
+          <p>Personalized suggestions are generated to reduce dropout probability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================== -->
+  <!-- Call To Action Section -->
+  <!-- ===================================== -->
+
+  <section class="cta reveal">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to Predict Student Dropout Risk?</h2>
+
+        <p>Use our AI-powered prediction system to identify at-risk students before they leave the university and take preventive action.</p>
+
+        <div class="cta-buttons">
+          <a href="#" class="btn-primary">Start Prediction</a>
+
+          <a href="#" class="btn-outline-white">View Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer reveal">
+    <div class="container footer-container">
+      <!-- Column 1 -->
+      <div class="footer-column">
+        <h2 class="footer-logo">
+          <i class="fa-solid fa-brain"></i>
+          DropoutAI
+        </h2>
+
+        <p>AI-powered Student Dropout Risk Prediction System that helps universities identify at-risk students early and provide personalized recommendations.</p>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+
+        <ul>
+          <li>
+            <a href="/">Home</a>
+          </li>
+
+          <li>
+            <a href="#">About</a>
+          </li>
+
+          <li>
+            <a href="#">Predict</a>
+          </li>
+
+          <li>
+            <a href="#">Dashboard</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="footer-column">
+        <h3>Contact</h3>
+
+        <ul>
+          <li>
+            <i class="fa-solid fa-envelope"></i>
+            info@dropoutai.com
+          </li>
+
+          <li>
+            <i class="fa-solid fa-phone"></i>
+            +880 1700-000000
+          </li>
+
+          <li>
+            <i class="fa-solid fa-location-dot"></i>
+            Dhaka, Bangladesh
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 4 -->
+      <div class="footer-column">
+        <h3>Follow Us</h3>
+
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+          <a href="#"><i class="fab fa-github"></i></a>
+
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="footer-bottom">
+      <p>
+        © 2026 AI Student Dropout Risk Prediction System | Developed by <strong>Afif Mahabub</strong>
+      </p>
+    </div>
+  </footer>
+{% endblock %}

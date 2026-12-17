@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Contact - DropoutAI
+{% endblock %}
+
+{% block content %}
+  <section class="contact-page">
+    <div class="contact-container">
+      <div class="contact-page-header">
+        <h1>Contact Us</h1>
+
+        <p>Have questions about DropoutAI? Feel free to get in touch with the project team.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Information -->
+
+        <div class="contact-info">
+          <h2>Get In Touch</h2>
+
+          <p>If you have questions, suggestions, or feedback regarding the Student Dropout Risk Prediction System, you can use the information below.</p>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+
+            <div>
+              <h3>Email</h3>
+              <p>dropoutai@example.com</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div>
+              <h3>Location</h3>
+              <p>Dhaka, Bangladesh</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+              <h3>Availability</h3>
+              <p>Sunday - Thursday</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+
+        <div class="contact-form-card">
+          <h2>Send a Message</h2>
+
+          <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+              <label for="name">Name</label>
+
+              <input type="text" id="name" name="name" placeholder="Enter your name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+
+              <input type="email" id="email" name="email" placeholder="Enter your email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+
+              <textarea id="message" name="message" rows="6" placeholder="Write your message..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

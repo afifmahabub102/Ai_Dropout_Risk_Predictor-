@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Prediction Result
+{% endblock %}
+
+{% block content %}
+  <section class="predict-page">
+    <div class="container">
+      <div class="predict-header">
+        <h1>Student Dropout Risk Result</h1>
+
+        <p>The AI model has analysed the submitted student information and generated the following prediction.</p>
+      </div>
+
+      <!-- Prediction Result Card -->
+
+      <div class="form-card result-card">
+        <h2>Predicted Dropout Risk</h2>
+
+        <!-- Main Prediction -->
+
+        <div class="result-display">
+          <p class="result-label">Predicted Dropout Risk</p>
+
+          <div class="risk-badge
+            {% if prediction == 'High' %}
+              
+              
+              
+              
+              
+              
+              risk-high
+
+
+
+
+
+
+            {% elif prediction == 'Medium' %}
+              
+              
+              
+              
+              
+              
+              risk-medium
+
+
+
+
+
+
+            {% elif prediction == 'Low' %}
+              
+              
+              
+              
+              
+              
+              risk-low
+
+
+
+
+
+
+            {% endif %}
+          ">{{ prediction }}</div>
+
+          <p class="result-summary">
+            The AI model predicts the student's dropout risk as
+            <strong>{{ prediction }}</strong>.
+          </p>
+
+          <p class="highest-probability">
+            Highest predicted probability:
+            <strong>{{ highest_class }}</strong>
+          </p>
+        </div>
+
+        <!-- Risk Reasons -->
+
+        <div class="risk-reasons">
+          <h3>Why This Prediction?</h3>
+
+          {% if risk_reasons %}
+            <ul>
+              {% for reason in risk_reasons %}
+                <li>{{ reason }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>No significant risk factors were identified from the submitted information.</p>
+          {% endif %}
+        </div>
+
+        <!-- Personalized Recommendations -->
+
+        <div class="recommendations">
+          <h3>Recommended Actions</h3>
+
+          {% if recommendations %}
+            <ul>
+              {% for recommendation in recommendations %}
+                <li>{{ recommendation }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>No specific recommendations are required based on the submitted information.</p>
+          {% endif %}
+        </div>
+
+        <!-- Risk Guidance -->
+
+        <div class="risk-guidance">
+          {% if prediction == 'High' %}
+            <h3>Priority Guidance</h3>
+
+            <p>The student may benefit from timely academic and supportive intervention. Consider reviewing the identified risk factors and taking appropriate action early.</p>
+          {% elif prediction == 'Medium' %}
+            <h3>Priority Guidance</h3>
+
+            <p>The student may benefit from additional academic monitoring and support. Addressing the identified risk factors early may help improve the student's academic situation.</p>
+          {% elif prediction == 'Low' %}
+            <h3>Priority Guidance</h3>
+
+            <p>The current information indicates a comparatively lower dropout risk. Maintaining the student's current academic habits and support system is recommended.</p>
+          {% endif %}
+        </div>
+
+        <!-- AI Confidence -->
+
+        <div class="confidence-section">
+          <h3>AI Prediction Confidence</h3>
+
+          <div class="confidence-header">
+            <span>{{ confidence_level }}</span>
+            <span>{{ confidence }}%</span>
+          </div>
+
+          <div class="confidence-bar">
+            <div class="confidence-fill" style="width: {{ confidence }}%;"></div>
+          </div>
+
+          <p>This confidence indicator represents the probability assigned by the trained model to the predicted risk category.</p>
+        </div>
+
+        <!-- Probability Section -->
+
+        <div class="prediction-probabilities">
+          <h3>Prediction Probabilities</h3>
+
+          <p class="probability-description">The following values show the model's estimated probability for each dropout risk category.</p>
+
+          {% for item in probabilities %}
+            <div class="probability-row">
+              <div class="probability-header">
+                <span>
+                  {{ item.class }}
+
+                  {% if item.class == highest_class %}
+                    <small class="highest-label">Highest</small>
+                  {% endif %}
+                </span>
+                <span>{{ item.probability }}%</span>
+              </div>
+
+              <div class="probability-bar">
+                <div class="probability-fill
+                    {% if item.class == 'High' %}
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                        probability-high
+
+
+
+
+
+
+
+                  {% elif item.class == 'Medium' %}
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                        probability-medium
+
+
+
+
+
+
+
+                  {% elif item.class == 'Low' %}
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                        probability-low
+
+
+
+
+
+
+                  {% endif %}"
+                  style="width: {{ item.probability }}%;"></div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Action Button -->
+
+        <div class="form-buttons">
+          <a href="{% url 'predict' %}" class="btn-primary">Predict Another Student</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

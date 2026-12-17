@@ -1,0 +1,3195 @@
+/* ==========================================================
+   AI Student Dropout Prediction System
+   Author : Afif Mahabub
+   Version : 1.0
+========================================================== */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================
+        RESET
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ==========================
+        COLORS
+========================== */
+
+:root {
+
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+
+    --secondary: #3b82f6;
+
+    --success: #10b981;
+
+    --danger: #ef4444;
+
+    --text: #1e293b;
+
+    --light: #f8fafc;
+
+    --white: #ffffff;
+
+    --shadow: 0 12px 30px rgba(0, 0, 0, .08);
+
+}
+
+/* ==========================
+        CONTAINER
+========================== */
+
+.container {
+
+    width: 90%;
+
+    max-width: 1200px;
+
+    margin: auto;
+
+}
+
+/* ==========================
+        NAVBAR
+========================== */
+
+.navbar {
+
+    width: 100%;
+
+    position: sticky;
+
+    top: 0;
+
+    left: 0;
+
+    background: #fff;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .05);
+
+    z-index: 999;
+
+}
+
+.navbar .container {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    height: 80px;
+
+}
+
+
+/* ==========================================
+            Sticky Navbar
+========================================== */
+
+.navbar.sticky {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    background: #ffffff;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+
+    animation: slideDown .35s ease;
+
+    z-index: 9999;
+
+}
+
+@keyframes slideDown {
+
+    from {
+
+        transform: translateY(-100%);
+
+    }
+
+    to {
+
+        transform: translateY(0);
+
+    }
+
+}
+
+/* Logo */
+
+.logo a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 26px;
+
+    font-weight: 700;
+
+    color: var(--primary);
+
+}
+
+.logo i {
+
+    font-size: 32px;
+
+}
+
+/* Navigation */
+
+.nav-links {
+
+    display: flex;
+
+    gap: 35px;
+
+}
+
+.nav-links a {
+
+    color: var(--text);
+
+    font-weight: 500;
+
+    transition: .3s;
+
+}
+
+.nav-links a:hover {
+
+    color: var(--primary);
+
+}
+
+/* ==========================
+        BUTTON
+========================== */
+
+.btn-primary {
+
+    background: var(--primary);
+
+    color: white;
+
+    padding: 14px 30px;
+
+    border-radius: 10px;
+
+    font-weight: 600;
+
+    transition: .3s;
+
+    display: inline-block;
+
+}
+
+.btn-primary:hover {
+
+    background: var(--primary-dark);
+
+    transform: translateY(-3px);
+
+}
+
+.btn-outline {
+
+    border: 2px solid var(--primary);
+
+    color: var(--primary);
+
+    padding: 14px 30px;
+
+    border-radius: 10px;
+
+    margin-left: 15px;
+
+    transition: .3s;
+
+}
+
+.btn-outline:hover {
+
+    background: var(--primary);
+
+    color: #fff;
+
+}
+
+/* ==========================
+        HERO
+========================== */
+
+.hero {
+
+    min-height: 90vh;
+
+    display: flex;
+
+    align-items: center;
+
+    background: linear-gradient(135deg,
+            #eff6ff,
+            #ffffff);
+
+}
+
+.hero-container {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 60px;
+
+}
+
+.hero-left h1 {
+
+    font-size: 55px;
+
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+
+    color: #0f172a;
+
+}
+
+.hero-left p {
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+    color: #64748b;
+
+    margin-bottom: 35px;
+
+}
+
+.hero-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+.hero-right {
+
+    display: flex;
+
+    justify-content: center;
+
+}
+
+.hero-right img {
+
+    width: 520px;
+
+    animation: float 4s ease-in-out infinite;
+
+}
+
+/* Floating Animation */
+
+@keyframes float {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+
+}
+
+/* ==========================
+      RESPONSIVE
+========================== */
+
+@media(max-width:992px) {
+
+    .hero-container {
+
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+    }
+
+    .hero-buttons {
+
+        justify-content: center;
+
+    }
+
+    .nav-links {
+
+        display: none;
+
+    }
+
+    .hero-left h1 {
+
+        font-size: 42px;
+
+    }
+
+}
+
+@media(max-width:576px) {
+
+    .hero-left h1 {
+
+        font-size: 34px;
+
+    }
+
+    .btn-primary,
+    .btn-outline {
+
+        padding: 12px 22px;
+
+    }
+
+}
+
+/* =======================================
+        Statistics Section
+======================================= */
+
+.statistics {
+
+    margin-top: -60px;
+
+    position: relative;
+
+    z-index: 100;
+
+}
+
+.statistics .container {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 30px;
+
+}
+
+.stat-card {
+
+    background: #ffffff;
+
+    border-radius: 18px;
+
+    padding: 35px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .08);
+
+    transition: .35s;
+
+}
+
+.stat-card:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow: 0 20px 45px rgba(37, 99, 235, .18);
+
+}
+
+.stat-card i {
+
+    font-size: 42px;
+
+    color: #2563eb;
+
+    margin-bottom: 18px;
+
+}
+
+.stat-card h2 {
+
+    font-size: 36px;
+
+    color: #0f172a;
+
+    margin-bottom: 10px;
+
+}
+
+.stat-card p {
+
+    color: #64748b;
+
+    font-size: 17px;
+
+}
+
+/* Responsive */
+
+@media(max-width:992px) {
+
+    .statistics .container {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+@media(max-width:576px) {
+
+    .statistics .container {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* ==========================================
+                Features Section
+========================================== */
+
+.features {
+
+    padding: 100px 0;
+
+    background: #f8fafc;
+
+}
+
+.section-title {
+
+    text-align: center;
+
+    margin-bottom: 60px;
+
+}
+
+.section-title h2 {
+
+    font-size: 42px;
+
+    color: #0f172a;
+
+    margin-bottom: 15px;
+
+}
+
+.section-title p {
+
+    max-width: 700px;
+
+    margin: auto;
+
+    color: #64748b;
+
+    line-height: 1.8;
+
+}
+
+.feature-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+
+}
+
+.feature-card {
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 40px 30px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+
+    transition: .4s;
+
+}
+
+.feature-card:hover {
+
+    transform: translateY(-12px);
+
+    box-shadow: 0 20px 45px rgba(37, 99, 235, .18);
+
+}
+
+.feature-card i {
+
+    font-size: 55px;
+
+    color: #2563eb;
+
+    margin-bottom: 25px;
+
+}
+
+.feature-card h3 {
+
+    font-size: 24px;
+
+    margin-bottom: 15px;
+
+    color: #0f172a;
+
+}
+
+.feature-card p {
+
+    color: #64748b;
+
+    line-height: 1.8;
+
+}
+
+/* Responsive */
+
+@media(max-width:992px) {
+
+    .feature-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+@media(max-width:576px) {
+
+    .feature-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+/* ==========================================
+            HOW IT WORKS
+========================================== */
+
+.how-it-works {
+
+    padding: 100px 0;
+
+    background: white;
+
+}
+
+.steps {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 30px;
+
+}
+
+.step-card {
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    position: relative;
+
+    transition: .4s;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+
+}
+
+.step-card:hover {
+
+    transform: translateY(-12px);
+
+    box-shadow: 0 18px 40px rgba(37, 99, 235, .18);
+
+}
+
+.step-number {
+
+    width: 45px;
+
+    height: 45px;
+
+    background: #2563eb;
+
+    color: white;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: 700;
+
+    margin: auto;
+
+    margin-bottom: 20px;
+
+}
+
+.step-card i {
+
+    font-size: 48px;
+
+    color: #2563eb;
+
+    margin-bottom: 20px;
+
+}
+
+.step-card h3 {
+
+    margin-bottom: 15px;
+
+    color: #0f172a;
+
+}
+
+.step-card p {
+
+    color: #64748b;
+
+    line-height: 1.8;
+
+}
+
+@media(max-width:992px) {
+
+    .steps {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+@media(max-width:576px) {
+
+    .steps {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+/* ==========================================
+                CTA SECTION
+========================================== */
+
+.cta {
+
+    padding: 100px 0;
+
+    background: #f8fafc;
+
+}
+
+.cta-box {
+
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+
+    color: white;
+
+    border-radius: 25px;
+
+    padding: 80px 60px;
+
+    text-align: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.cta-box::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+
+    height: 250px;
+
+    background: rgba(255, 255, 255, .08);
+
+    border-radius: 50%;
+
+    top: -80px;
+
+    left: -80px;
+
+}
+
+.cta-box::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+
+    height: 300px;
+
+    background: rgba(255, 255, 255, .06);
+
+    border-radius: 50%;
+
+    bottom: -120px;
+
+    right: -120px;
+
+}
+
+.cta-box h2 {
+
+    font-size: 42px;
+
+    margin-bottom: 20px;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.cta-box p {
+
+    max-width: 700px;
+
+    margin: auto;
+
+    margin-bottom: 35px;
+
+    line-height: 1.8;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.cta-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.btn-outline-white {
+
+    border: 2px solid white;
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 15px 35px;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    transition: .35s;
+
+}
+
+.btn-outline-white:hover {
+
+    background: white;
+
+    color: #2563eb;
+
+}
+
+@media(max-width:768px) {
+
+    .cta-box {
+
+        padding: 60px 30px;
+
+    }
+
+    .cta-box h2 {
+
+        font-size: 32px;
+
+    }
+
+}
+
+
+/* ==========================================
+                FOOTER
+========================================== */
+
+.footer {
+
+    background: #0f172a;
+
+    color: #cbd5e1;
+
+    padding: 70px 0 20px;
+
+}
+
+.footer-container {
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+
+    gap: 40px;
+
+}
+
+.footer-column h3 {
+
+    color: #ffffff;
+
+    margin-bottom: 20px;
+
+}
+
+.footer-logo {
+
+    color: #ffffff;
+
+    margin-bottom: 20px;
+
+}
+
+.footer-logo i {
+
+    color: #3b82f6;
+
+    margin-right: 10px;
+
+}
+
+.footer-column p {
+
+    line-height: 1.8;
+
+}
+
+.footer-column ul {
+
+    list-style: none;
+
+    padding: 0;
+
+}
+
+.footer-column ul li {
+
+    margin-bottom: 12px;
+
+}
+
+.footer-column ul li a {
+
+    color: #cbd5e1;
+
+    text-decoration: none;
+
+    transition: .3s;
+
+}
+
+.footer-column ul li a:hover {
+
+    color: #3b82f6;
+
+}
+
+.footer-column ul li i {
+
+    color: #3b82f6;
+
+    margin-right: 10px;
+
+}
+
+.social-icons {
+
+    display: flex;
+
+    gap: 15px;
+
+}
+
+.social-icons a {
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: #1e293b;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition: .3s;
+
+}
+
+.social-icons a:hover {
+
+    background: #2563eb;
+
+    transform: translateY(-5px);
+
+}
+
+.footer hr {
+
+    margin: 50px 0 20px;
+
+    border: none;
+
+    height: 1px;
+
+    background: #334155;
+
+}
+
+.footer-bottom {
+
+    text-align: center;
+
+    color: #94a3b8;
+
+}
+
+/* Responsive */
+
+@media(max-width:992px) {
+
+    .footer-container {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+@media(max-width:576px) {
+
+    .footer-container {
+
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+    }
+
+    .social-icons {
+
+        justify-content: center;
+
+    }
+
+}
+
+
+/* Back To Top */
+
+#topBtn {
+
+    position: fixed;
+
+    right: 30px;
+
+    bottom: 30px;
+
+    width: 55px;
+
+    height: 55px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    display: none;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
+
+    transition: .3s;
+
+    z-index: 999;
+
+}
+
+#topBtn:hover {
+
+    transform: translateY(-5px);
+
+    background: #1d4ed8;
+
+}
+
+/* Active Menu */
+
+.nav-links a.active {
+
+    color: #2563eb;
+
+    font-weight: 600;
+
+}
+
+.nav-links a {
+
+    transition: .3s;
+
+}
+
+.nav-links a:hover {
+
+    color: #2563eb;
+
+}
+
+/* ==========================================
+            Scroll Animation
+========================================== */
+
+.reveal {
+
+    opacity: 0;
+
+    transform: translateY(60px);
+
+    transition: 1s;
+
+}
+
+.reveal.active {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+/* ==========================================
+        Prediction Page
+========================================== */
+
+.predict-page {
+
+    padding: 120px 0;
+
+    background: #f8fafc;
+
+    min-height: 100vh;
+
+}
+
+.predict-header {
+
+    text-align: center;
+
+    margin-bottom: 70px;
+
+}
+
+.predict-header h1 {
+
+    font-size: 48px;
+
+    color: #0f172a;
+
+    margin-bottom: 20px;
+
+}
+
+.predict-header p {
+
+    max-width: 700px;
+
+    margin: auto;
+
+    color: #64748b;
+
+    line-height: 1.8;
+
+    font-size: 18px;
+
+}
+
+
+/* ==========================================
+        Prediction Form
+========================================== */
+
+.progress-container {
+
+    max-width: 700px;
+
+    margin: auto;
+
+    margin-bottom: 50px;
+
+}
+
+.progress-bar {
+
+    width: 100%;
+
+    height: 12px;
+
+    background: #e2e8f0;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+.progress-fill {
+
+    width: 25%;
+
+    height: 100%;
+
+    background: #2563eb;
+
+}
+
+.step-text {
+
+    margin-top: 15px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    font-weight: 600;
+
+}
+
+.prediction-form {
+
+    max-width: 950px;
+
+    margin: auto;
+
+}
+
+.form-card {
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 45px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+
+}
+
+.form-card h2 {
+
+    margin-bottom: 35px;
+
+    color: #0f172a;
+
+}
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+
+}
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+.form-group label {
+
+    margin-bottom: 10px;
+
+    font-weight: 600;
+
+    color: #334155;
+
+}
+
+.form-group input {
+
+    padding: 15px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    outline: none;
+
+    transition: .3s;
+
+}
+
+.form-group input:focus {
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+
+}
+
+.form-buttons {
+
+    margin-top: 40px;
+
+    text-align: right;
+
+}
+
+@media(max-width:768px) {
+
+    .form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .form-card {
+
+        padding: 25px;
+
+    }
+
+}
+
+/* ==========================
+        Multi Step Form
+========================== */
+
+.step {
+
+    display: none;
+
+}
+
+.active-step {
+
+    display: block;
+
+}
+
+/* ==========================================
+   Prediction Result Page
+========================================== */
+
+.result-card {
+    margin-top: 30px;
+    padding: 45px;
+}
+
+
+/* ==========================================
+   Main Risk Result
+========================================== */
+
+.result-display {
+    margin-top: 25px;
+    margin-bottom: 40px;
+}
+
+.risk-badge {
+    display: inline-block;
+
+    padding: 12px 28px;
+
+    border-radius: 50px;
+
+    font-size: 32px;
+
+    font-weight: 700;
+
+    margin-bottom: 15px;
+}
+
+
+/* High Risk */
+
+.risk-high {
+    color: #b91c1c;
+
+    background: #fee2e2;
+}
+
+
+/* Medium Risk */
+
+.risk-medium {
+    color: #b45309;
+
+    background: #fef3c7;
+}
+
+
+/* Low Risk */
+
+.risk-low {
+    color: #15803d;
+
+    background: #dcfce7;
+}
+
+
+.result-display p {
+    font-size: 17px;
+
+    color: #64748b;
+
+    margin-top: 5px;
+}
+
+
+/* ==========================================
+   Probability Section
+========================================== */
+
+.prediction-probabilities {
+    margin-top: 30px;
+}
+
+.prediction-probabilities h3 {
+    font-size: 22px;
+
+    margin-bottom: 25px;
+}
+
+
+/* Individual Probability */
+
+.probability-row {
+    margin-bottom: 22px;
+}
+
+
+/* Label + Percentage */
+
+.probability-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 8px;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    color: #334155;
+}
+
+
+/* Background Bar */
+
+.probability-bar {
+    width: 100%;
+
+    height: 12px;
+
+    background: #e2e8f0;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   Probability Fill
+========================================== */
+
+.probability-fill {
+    height: 100%;
+
+    border-radius: 20px;
+
+    background: #2563eb;
+
+    transform-origin: left;
+
+    animation: probabilityFill 1s ease-out;
+}
+
+
+/* ==========================================
+   Probability Animation
+========================================== */
+
+@keyframes probabilityFill {
+
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+
+}
+
+/* ==========================================
+   Result Button
+========================================== */
+
+.result-card .form-buttons {
+    margin-top: 35px;
+}
+
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media (max-width: 768px) {
+
+    .result-card {
+        padding: 25px;
+    }
+
+    .risk-badge {
+        font-size: 26px;
+
+        padding: 10px 22px;
+    }
+
+    .result-display p {
+        font-size: 15px;
+    }
+
+}
+
+/* ==========================================
+   Prediction Risk Badge
+========================================== */
+
+.risk-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 30px;
+    margin: 10px 0 20px;
+
+    border-radius: 50px;
+
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* High Risk */
+
+.risk-high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Medium Risk */
+
+.risk-medium {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+/* Low Risk */
+
+.risk-low {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* ==========================================
+   Form Error Message
+========================================== */
+
+.form-error {
+    margin: 20px 0;
+
+    padding: 14px 18px;
+
+    background: #fee2e2;
+
+    border: 1px solid #fecaca;
+
+    color: #b91c1c;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   Prediction Result Card
+========================================== */
+
+.result-card {
+    margin-top: 30px;
+}
+
+
+/* ==========================================
+   Result Display
+========================================== */
+
+.result-display {
+    text-align: center;
+    margin: 30px 0 40px;
+}
+
+.result-display p {
+    max-width: 700px;
+    margin: 20px auto 0;
+    line-height: 1.7;
+    color: #64748b;
+    font-size: 16px;
+}
+
+
+/* ==========================================
+   Risk Badge
+========================================== */
+
+.risk-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 180px;
+
+    padding: 14px 30px;
+
+    border-radius: 50px;
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* High Risk */
+
+.risk-high {
+    background: #fee2e2;
+
+    color: #b91c1c;
+
+    border: 1px solid #fecaca;
+}
+
+
+/* Medium Risk */
+
+.risk-medium {
+    background: #fef3c7;
+
+    color: #b45309;
+
+    border: 1px solid #fde68a;
+}
+
+
+/* Low Risk */
+
+.risk-low {
+    background: #dcfce7;
+
+    color: #15803d;
+
+    border: 1px solid #bbf7d0;
+}
+
+
+/* ==========================================
+   Result Heading
+========================================== */
+
+.result-card h2 {
+    text-align: center;
+
+    margin-bottom: 10px;
+
+    font-size: 26px;
+
+    color: #1e293b;
+}
+
+/* ==========================================
+   Highest Probability Label
+========================================== */
+
+.highest-label {
+    display: inline-block;
+
+    margin-left: 8px;
+
+    padding: 3px 8px;
+
+    border-radius: 20px;
+
+    background: #dbeafe;
+
+    color: #1d4ed8;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.4px;
+}
+
+
+/* ==========================================
+   Risk-Based Probability Bars
+========================================== */
+
+.probability-fill.probability-high {
+    background: #dc2626;
+}
+
+.probability-fill.probability-medium {
+    background: #f59e0b;
+}
+
+.probability-fill.probability-low {
+    background: #16a34a;
+}
+
+/* ==========================================
+   Final Result Page Polish
+========================================== */
+
+.result-card {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 35px;
+}
+
+
+/* ==========================================
+   Probability Section
+========================================== */
+
+.prediction-probabilities {
+    margin-top: 35px;
+    padding-top: 25px;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+.prediction-probabilities h3 {
+    margin-bottom: 25px;
+
+    font-size: 22px;
+    color: #1e293b;
+}
+
+
+/* ==========================================
+   Probability Rows
+========================================== */
+
+.probability-row {
+    margin-bottom: 24px;
+}
+
+.probability-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 9px;
+
+    color: #334155;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   Result Button
+========================================== */
+
+.result-card .form-buttons {
+    margin-top: 35px;
+
+    display: flex;
+    justify-content: center;
+}
+
+.result-card .btn-primary {
+    text-decoration: none;
+    text-align: center;
+}
+
+/* ==========================================
+   Result UX Enhancement
+========================================== */
+
+.result-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.result-summary {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #475569;
+}
+
+.highest-probability {
+    margin-top: 12px;
+    font-size: 15px;
+    color: #64748b;
+}
+
+.probability-description {
+    margin-top: -12px;
+    margin-bottom: 25px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   Risk Reasons
+========================================== */
+
+.risk-reasons {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.risk-reasons h3 {
+    margin-bottom: 18px;
+    font-size: 22px;
+    color: #1e293b;
+}
+
+.risk-reasons ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.risk-reasons li {
+    margin-bottom: 12px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+.risk-reasons li:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================
+   Personalized Recommendations
+========================================== */
+
+.recommendations {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.recommendations h3 {
+    margin-bottom: 18px;
+    font-size: 22px;
+    color: #1e293b;
+}
+
+.recommendations ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.recommendations li {
+    margin-bottom: 12px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+.recommendations li:last-child {
+    margin-bottom: 0;
+}
+
+.recommendations p {
+    margin: 0;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   Risk Guidance
+========================================== */
+
+.risk-guidance {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.risk-guidance h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+    color: #1e293b;
+}
+
+.risk-guidance p {
+    margin: 0;
+    color: #475569;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* ==========================================
+   AI Confidence
+========================================== */
+
+.confidence-section {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.confidence-section h3 {
+    margin-bottom: 18px;
+    font-size: 22px;
+    color: #1e293b;
+}
+
+.confidence-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.confidence-bar {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.confidence-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: #2563eb;
+    transition: width 0.8s ease;
+}
+
+.confidence-section p {
+    margin-top: 15px;
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* ==========================================
+   Dashboard
+========================================== */
+
+.dashboard-page {
+    padding: 60px 20px;
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.dashboard-header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.dashboard-header p {
+    color: #64748b;
+}
+
+
+/* Statistics */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.dashboard-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 25px;
+
+    background: white;
+
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+.dashboard-card-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-size: 20px;
+}
+
+.dashboard-card h3 {
+    margin: 0 0 6px;
+
+    font-size: 14px;
+
+    color: #64748b;
+}
+
+.dashboard-card h2 {
+    margin: 0;
+
+    font-size: 28px;
+
+    color: #1e293b;
+}
+
+
+/* Model Performance */
+
+.model-performance {
+    margin-top: 35px;
+
+    padding: 30px;
+
+    background: white;
+
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+.model-performance h2 {
+    margin-bottom: 25px;
+}
+
+.performance-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+.performance-card {
+    padding: 20px;
+
+    border-radius: 10px;
+
+    background: #f8fafc;
+}
+
+.performance-card span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+.performance-card strong {
+    color: #1e293b;
+
+    font-size: 20px;
+}
+
+
+/* Risk Distribution */
+
+.risk-distribution {
+    margin-top: 35px;
+
+    padding: 30px;
+
+    background: white;
+
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+.risk-distribution h2 {
+    margin-bottom: 25px;
+}
+
+.distribution-row {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.distribution-item {
+    padding: 20px;
+
+    background: #f8fafc;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.distribution-item span {
+    color: #64748b;
+}
+
+.distribution-item strong {
+    font-size: 24px;
+
+    color: #1e293b;
+}
+
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .performance-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-stats,
+    .performance-grid,
+    .distribution-row {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header h1 {
+        font-size: 28px;
+    }
+
+}
+
+
+/* ==========================================
+   Risk Distribution Chart
+========================================== */
+
+.risk-chart-card {
+
+    margin-top: 35px;
+
+    padding: 30px;
+
+    background: white;
+
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+
+}
+
+.chart-header {
+
+    margin-bottom: 30px;
+
+}
+
+.chart-header h2 {
+
+    margin-bottom: 6px;
+
+}
+
+.chart-header p {
+
+    margin: 0;
+
+    color: #64748b;
+
+}
+
+
+.chart-item {
+
+    margin-bottom: 25px;
+
+}
+
+.chart-item:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.chart-label {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 8px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    color: #334155;
+
+}
+
+
+.chart-bar {
+
+    width: 100%;
+
+    height: 14px;
+
+    background: #e2e8f0;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+
+.chart-fill {
+
+    height: 100%;
+
+    width: 0;
+
+    border-radius: 20px;
+
+    transition: width 1s ease;
+
+}
+
+
+/* ==========================================
+   Recent Predictions
+========================================== */
+
+.recent-predictions {
+
+    margin-top: 35px;
+
+    padding: 30px;
+
+    background: white;
+
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+
+}
+
+
+.recent-header {
+
+    margin-bottom: 25px;
+
+}
+
+
+.recent-header h2 {
+
+    margin-bottom: 6px;
+
+}
+
+
+.recent-header p {
+
+    margin: 0;
+
+    color: #64748b;
+
+}
+
+
+/* Table */
+
+.table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+.prediction-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+
+.prediction-table th {
+
+    text-align: left;
+
+    padding: 15px;
+
+    background: #f8fafc;
+
+    color: #475569;
+
+    font-size: 14px;
+
+}
+
+
+.prediction-table td {
+
+    padding: 16px 15px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    color: #334155;
+
+    font-size: 14px;
+
+}
+
+
+.prediction-table tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+/* Risk Badges */
+
+.table-risk {
+
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+
+.table-risk-high {
+
+    background: #fee2e2;
+
+    color: #b91c1c;
+
+}
+
+
+.table-risk-medium {
+
+    background: #fef3c7;
+
+    color: #b45309;
+
+}
+
+
+.table-risk-low {
+
+    background: #dcfce7;
+
+    color: #15803d;
+
+}
+
+
+/* Empty State */
+
+.empty-predictions {
+
+    text-align: center;
+
+    padding: 40px;
+
+    color: #64748b;
+
+}
+
+
+.empty-predictions i {
+
+    font-size: 35px;
+
+    margin-bottom: 12px;
+
+}
+
+
+/* ==========================================
+   Django Messages
+========================================== */
+
+.message-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.django-message {
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.django-message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.django-message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* ==========================================
+   Contact Message Animation
+========================================== */
+
+.django-message {
+    animation: messageSlideDown 0.4s ease;
+}
+
+@keyframes messageSlideDown {
+
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* ==========================================
+   CONTACT PAGE
+========================================== */
+
+.contact-grid {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+
+    align-items: start;
+}
+
+
+/* ==========================================
+   Contact Information
+========================================== */
+
+.contact-info {
+    background: #ffffff;
+
+    padding: 35px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.contact-info h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.contact-info>p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================
+   Contact Items
+========================================== */
+
+.contact-item {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+.contact-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    border-radius: 12px;
+
+    flex-shrink: 0;
+}
+
+.contact-item h3 {
+    font-size: 17px;
+
+    margin-bottom: 4px;
+}
+
+.contact-item p {
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   Contact Form Card
+========================================== */
+
+.contact-form-card {
+    background: #ffffff;
+
+    padding: 35px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.contact-form-card h2 {
+    font-size: 28px;
+
+    margin-bottom: 25px;
+}
+
+
+/* ==========================================
+   Contact Form
+========================================== */
+
+.contact-form-card .form-group {
+    margin-bottom: 20px;
+}
+
+.contact-form-card label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    color: #334155;
+}
+
+.contact-form-card input,
+.contact-form-card textarea {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 10px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #1e293b;
+
+    transition: 0.3s;
+}
+
+.contact-form-card input:focus,
+.contact-form-card textarea:focus {
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.contact-form-card textarea {
+    min-height: 150px;
+
+    resize: vertical;
+}
+
+
+/* ==========================================
+   Contact Button
+========================================== */
+
+.contact-form-card .btn-primary {
+    border: none;
+
+    cursor: pointer;
+
+    padding: 13px 25px;
+}
+
+/* ==========================================
+   Contact Page Header
+========================================== */
+
+.contact-page-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 50px auto 35px;
+    padding: 0 20px;
+}
+
+.contact-page-header h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #0f172a;
+}
+
+.contact-page-header p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #64748b;
+}
+
+/* ==========================================
+   Responsive Contact Page
+========================================== */
+
+@media (max-width: 768px) {
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+
+        margin: 30px auto;
+    }
+
+    .contact-info,
+    .contact-form-card {
+        padding: 25px;
+    }
+
+}
+
+/* ==========================================
+   ABOUT PAGE
+========================================== */
+
+.about-page-header {
+    max-width: 850px;
+    margin: 50px auto 40px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.about-page-header h1 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 14px;
+}
+
+.about-page-header p {
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   About Container
+========================================== */
+
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+
+/* ==========================================
+   Project Overview
+========================================== */
+
+.about-overview {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 40px;
+    align-items: center;
+
+    background: #ffffff;
+    padding: 45px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.about-label {
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: #2563eb;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+.about-overview-content h2 {
+    font-size: 32px;
+    line-height: 1.3;
+
+    color: #0f172a;
+
+    margin-bottom: 20px;
+}
+
+.about-overview-content h2 span {
+    color: #2563eb;
+}
+
+.about-overview-content p {
+    color: #64748b;
+
+    line-height: 1.8;
+
+    margin-bottom: 15px;
+}
+
+.about-overview-icon {
+    width: 220px;
+    height: 220px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-size: 80px;
+}
+
+
+/* ==========================================
+   About Sections
+========================================== */
+
+.about-section {
+    margin-top: 60px;
+}
+
+.about-section-header {
+    text-align: center;
+
+    max-width: 700px;
+
+    margin: 0 auto 35px;
+}
+
+.about-section-header h2 {
+    font-size: 30px;
+
+    color: #0f172a;
+
+    margin-bottom: 10px;
+}
+
+.about-section-header p {
+    color: #64748b;
+}
+
+
+/* ==========================================
+   Feature Cards
+========================================== */
+
+.about-feature-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+.about-feature-card {
+    background: #ffffff;
+
+    padding: 28px;
+
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.about-feature-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+}
+
+.about-feature-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+
+    border-radius: 12px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-size: 21px;
+}
+
+.about-feature-card h3 {
+    font-size: 18px;
+
+    color: #0f172a;
+
+    margin-bottom: 10px;
+}
+
+.about-feature-card p {
+    color: #64748b;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   Workflow
+========================================== */
+
+.about-workflow {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+.workflow-item {
+    display: flex;
+
+    gap: 20px;
+
+    padding: 25px;
+
+    background: #ffffff;
+
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
+}
+
+.workflow-number {
+    min-width: 55px;
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-size: 16px;
+
+    font-weight: 700;
+}
+
+.workflow-item h3 {
+    font-size: 17px;
+
+    margin-bottom: 8px;
+
+    color: #0f172a;
+}
+
+.workflow-item p {
+    color: #64748b;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   Technology Card
+========================================== */
+
+.about-tech-card {
+    margin-top: 60px;
+
+    padding: 40px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 40px;
+
+    align-items: center;
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.about-tech-card h2 {
+    font-size: 28px;
+
+    color: #0f172a;
+
+    margin-bottom: 15px;
+}
+
+.about-tech-card p {
+    color: #64748b;
+
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   Technology List
+========================================== */
+
+.technology-list {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 14px;
+}
+
+.technology-list span {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px 15px;
+
+    border-radius: 10px;
+
+    background: #f8fafc;
+
+    color: #334155;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.technology-list i {
+    color: #2563eb;
+
+    font-size: 17px;
+}
+
+
+/* ==========================================
+   About Responsive
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .about-feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .about-overview-icon {
+        width: 160px;
+        height: 160px;
+
+        font-size: 60px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .about-page-header h1 {
+        font-size: 34px;
+    }
+
+    .about-overview {
+        padding: 30px;
+    }
+
+    .about-overview-content h2 {
+        font-size: 26px;
+    }
+
+    .about-feature-grid,
+    .about-workflow,
+    .about-tech-card {
+        grid-template-columns: 1fr;
+    }
+
+    .about-tech-card {
+        padding: 30px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .about-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .technology-list {
+        grid-template-columns: 1fr;
+    }
+
+    .about-page-header h1 {
+        font-size: 30px;
+    }
+
+}

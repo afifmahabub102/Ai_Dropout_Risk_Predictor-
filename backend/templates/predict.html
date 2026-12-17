@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Prediction
+{% endblock %}
+
+{% block content %}
+  <section class="predict-page">
+    <div class="container">
+      <div class="predict-header">
+        <h1>Student Dropout Risk Prediction</h1>
+
+        <p>Complete the student information below.
+
+          Our AI model will analyse the data and predict the student's dropout risk.</p>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+
+        <p class="step-text">Step 1 of 4</p>
+      </div>
+
+      {% if error %}
+        <div class="form-error">{{ error }}</div>
+      {% endif %}
+
+      <form class="prediction-form" method="POST">
+        {% csrf_token %}
+        <div class="form-card step active-step" id="step1">
+          <h2>Academic Performance</h2>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Attendance Percentage</label>
+
+              <input type="number" name="attendance" placeholder="Enter attendance percentage" />
+            </div>
+
+            <div class="form-group">
+              <label>Current CGPA</label>
+
+              <input type="number" name="current_cgpa" step="0.01" placeholder="Example: 3.65" />
+            </div>
+
+            <div class="form-group">
+              <label>Previous Semester GPA</label>
+
+              <input type="number" name="previous_gpa" step="0.01" placeholder="Example: 3.55" />
+            </div>
+
+            <div class="form-group">
+              <label>Failed Courses</label>
+
+              <input type="number" name="failed_courses" placeholder="0" />
+            </div>
+
+            <div class="form-group">
+              <label>Retaken Courses</label>
+
+              <input type="number" name="retaken_courses" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <button type="button" class="btn-primary" id="next1">Next →</button>
+          </div>
+        </div>
+
+        <div class="form-card step" id="step2">
+          <h2>Exam Performance</h2>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Assignment Submission Rate (%)</label>
+
+              <input type="number" name="assignment_submission_rate" placeholder="Example: 90" />
+            </div>
+
+            <div class="form-group">
+              <label>Quiz Average Score</label>
+
+              <input type="number" name="quiz_average_score" placeholder="Example: 75" />
+            </div>
+
+            <div class="form-group">
+              <label>Midterm Marks</label>
+
+              <input type="number" name="midterm_marks" placeholder="Example: 68" />
+            </div>
+
+            <div class="form-group">
+              <label>Final Exam Marks</label>
+
+              <input type="number" name="final_exam_marks" placeholder="Example: 82" />
+            </div>
+
+            <div class="form-group">
+              <label>Average Study Hours / Day</label>
+
+              <input type="number" step="0.5" name="study_hours" placeholder="Example: 4" />
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <button type="button" class="btn-outline" id="back1">← Previous</button>
+
+            <button type="button" class="btn-primary" id="next2">Next →</button>
+          </div>
+        </div>
+
+        <div class="form-card step" id="step3">
+          <h2>Student Lifestyle</h2>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Time Spent on Social Media (Hours/Day)</label>
+              <input type="number" step="0.5" name="social_media_hours" placeholder="Example: 3" />
+            </div>
+
+            <div class="form-group">
+              <label>Scholarship Status</label>
+              <select name="scholarship_status">
+                <option value="">Select</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Part Time Job Status</label>
+              <select name="part_time_job">
+                <option value="">Select</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Tuition Fee Due Amount</label>
+              <input type="number" name="tuition_due" placeholder="Example: 15000" />
+            </div>
+
+            <div class="form-group">
+              <label>Sleep Hours Per Day</label>
+              <input type="number" step="0.5" name="sleep_hours" placeholder="Example: 7" />
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <button type="button" class="btn-outline" id="back2">← Previous</button>
+
+            <button type="button" class="btn-primary" id="next3">Next →</button>
+          </div>
+        </div>
+
+        <div class="form-card step" id="step4">
+          <h2>Health & Family Information</h2>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Health Issues</label>
+
+              <select name="health_issues">
+                <option value="">Select</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Stress Level (1 - 10)</label>
+
+              <input type="number" min="1" max="10" name="stress_level" placeholder="Example: 6" />
+            </div>
+
+            <div class="form-group">
+              <label>Internet Availability</label>
+
+              <select name="internet_availability">
+                <option value="">Select</option>
+
+                <option value="Good">Good</option>
+
+                <option value="Avg">Average</option>
+
+                <option value="Bad">Bad</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Family Support Score (1 - 10)</label>
+
+              <input type="number" min="1" max="10" name="family_support" placeholder="Example: 8" />
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <button type="button" class="btn-outline" id="back3">← Previous</button>
+
+            <button type="submit" class="btn-primary">Predict Dropout Risk</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+{% endblock %}
